@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinicOS | Derma Edition</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="auth-screen" class="auth-container">
+        <div class="auth-card glass">
+            <div class="logo-large">
+                <i class="fa-solid fa-heart-pulse text-primary"></i>
+                <span>ClinicOS</span>
+            </div>
+            <p class="text-muted">Dermatology Practice Management</p>
+            
+            <div class="role-selector">
+                <button class="btn btn-outline active" onclick="selectRole('admin')">Admin</button>
+                <button class="btn btn-outline" onclick="selectRole('doctor')">Doctor</button>
+                <button class="btn btn-outline" onclick="selectRole('receptionist')">Reception</button>
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" value="admin@clinicos.com" readonly>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" value="********" readonly>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="login-btn">
+                Log In <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="app-layout" class="hidden">
+        
+        <aside class="sidebar glass">
+            <div class="brand">
+                <i class="fa-solid fa-heart-pulse text-primary"></i>
+                <span>ClinicOS</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#/dashboard" class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#/appointments" class="nav-item"><i class="fa-solid fa-calendar-check"></i> Appointments</a>
+                <a href="#/queue" class="nav-item"><i class="fa-solid fa-people-arrows"></i> Live Queue</a>
+                <a href="#/patients" class="nav-item"><i class="fa-solid fa-user-injured"></i> Patients</a>
+                <a href="#/whatsapp" class="nav-item"><i class="fa-brands fa-whatsapp"></i> Automation</a>
+                <a href="#/settings" class="nav-item"><i class="fa-solid fa-sliders"></i> Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" alt="User">
+                    <div>
+                        <p class="user-name" id="current-user-name">Admin</p>
+                        <p class="user-role" id="current-user-role">Manager</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-power-off"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar glass-light">
+                <div class="topbar-left">
+                    <h2 id="page-title">Dashboard</h2>
+                    <span id="current-date" class="text-muted text-sm"></span>
+                </div>
+                <div class="topbar-right">
+                    <button class="icon-btn" onclick="toggleTheme()">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="notification-wrapper">
+                        <button class="icon-btn">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="badge-dot"></span>
+                        </button>
+                    </div>
+                    <button class="btn btn-primary" onclick="openBookingModal()">
+                        <i class="fa-solid fa-plus"></i> New Appointment
+                    </button>
+                </div>
+            </header>
+
+            <div id="view-container" class="view-container">
+                </div>
+        </main>
+    </div>
+
+    <div id="modal-container"></div>
+    <div id="toast-container"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
